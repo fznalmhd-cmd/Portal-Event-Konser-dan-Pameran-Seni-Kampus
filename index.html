@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PENTASKAMPUS — Konser, Event & Pameran Seni</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -20,135 +21,275 @@
       }
     }
   </script>
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(163, 230, 53, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
 </head>
-<body class="bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 font-sans transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50 font-sans antialiased selection:bg-lime-400 selection:text-zinc-950 transition-colors duration-300 min-h-screen flex flex-col">
 
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200 dark:border-zinc-800">
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-zinc-950/80 border-b border-zinc-200/80 dark:border-zinc-800/80">
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="font-display font-extrabold text-xl tracking-tight">
-        PENTAS<span class="text-lime-500 dark:text-lime-400">KAMPUS.</span>
+      <a href="index.html" class="font-display font-extrabold text-xl tracking-tight flex items-center gap-1 group">
+        <span>PENTAS<span class="text-lime-600 dark:text-lime-400 group-hover:text-lime-500 transition">KAMPUS.</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="index.html" class="text-lime-600 dark:text-lime-400 font-semibold">Beranda</a>
-        <a href="event.html" class="hover:text-lime-500 dark:hover:text-lime-400 transition">Event</a>
-        <a href="detail.html?id=1" class="hover:text-lime-500 dark:hover:text-lime-400 transition">Jadwal & Lineup</a>
-        <a href="tiket.html" class="hover:text-lime-500 dark:hover:text-lime-400 transition">Pesan Tiket</a>
-        <a href="tentang.html" class="hover:text-lime-500 dark:hover:text-lime-400 transition">Tentang</a>
+      <nav class="hidden md:flex items-center gap-1 bg-zinc-100/80 dark:bg-zinc-900/80 p-1 rounded-full border border-zinc-200/70 dark:border-zinc-800 text-sm font-medium">
+        <a href="index.html" class="px-4 py-1.5 rounded-full bg-white dark:bg-zinc-800 text-lime-600 dark:text-lime-400 font-semibold shadow-sm">Beranda</a>
+        <a href="event.html" class="px-4 py-1.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition">Event</a>
+        <a href="detail.html?id=1" class="px-4 py-1.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition">Jadwal & Lineup</a>
+        <a href="tiket.html" class="px-4 py-1.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition">Pesan Tiket</a>
+        <a href="tentang.html" class="px-4 py-1.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition">Tentang</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-zinc-300 dark:border-zinc-700 hover:border-lime-400 transition">
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-lime-500 dark:hover:border-lime-400 transition">
           ☀️ Light
         </button>
-        <a href="tiket.html" class="px-4 py-1.5 rounded-full text-xs font-bold bg-lime-400 text-zinc-950 hover:bg-lime-300 transition">
+        <a href="tiket.html" class="px-4 py-1.5 rounded-full text-xs font-bold bg-lime-400 text-zinc-950 hover:bg-lime-300 shadow-sm shadow-lime-400/20 hover:shadow-lime-400/40 transition active:scale-95">
           Beli Tiket
         </a>
       </div>
     </div>
 
-    <nav class="flex md:hidden items-center gap-4 px-5 py-2.5 overflow-x-auto text-xs font-medium border-t border-zinc-200 dark:border-zinc-800">
-      <a href="index.html" class="whitespace-nowrap text-lime-600 dark:text-lime-400 font-semibold">Beranda</a>
-      <a href="event.html" class="whitespace-nowrap">Event</a>
-      <a href="detail.html?id=1" class="whitespace-nowrap">Jadwal & Lineup</a>
-      <a href="tiket.html" class="whitespace-nowrap">Pesan Tiket</a>
-      <a href="tentang.html" class="whitespace-nowrap">Tentang</a>
+    <!-- MOBILE NAV -->
+    <nav class="flex md:hidden items-center gap-2 px-5 py-2.5 overflow-x-auto text-xs font-medium border-t border-zinc-200/80 dark:border-zinc-800/80">
+      <a href="index.html" class="whitespace-nowrap px-3 py-1 rounded-full bg-lime-400/15 text-lime-700 dark:text-lime-400 font-semibold">Beranda</a>
+      <a href="event.html" class="whitespace-nowrap px-3 py-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900">Event</a>
+      <a href="detail.html?id=1" class="whitespace-nowrap px-3 py-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900">Jadwal & Lineup</a>
+      <a href="tiket.html" class="whitespace-nowrap px-3 py-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900">Pesan Tiket</a>
+      <a href="tentang.html" class="whitespace-nowrap px-3 py-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900">Tentang</a>
     </nav>
   </header>
 
   <main class="flex-1 max-w-6xl mx-auto w-full px-5 py-8 md:py-12 space-y-12 md:space-y-16">
 
-    <section class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-6 sm:p-8 md:p-11">
-      <p class="text-xs font-semibold uppercase tracking-wider text-lime-600 dark:text-lime-400 mb-3">
-        Festival Mahasiswa 2026
-      </p>
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 p-6 sm:p-10 md:p-12 shadow-sm">
+      <!-- Dekorasi Grid & Cahaya -->
+      <div class="pointer-events-none absolute inset-0 bg-grid-pattern opacity-70 dark:opacity-100"></div>
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-lime-400/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-emerald-400/10 blur-3xl"></div>
 
-      <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight leading-tight max-w-3xl mb-4">
-        Konser, Pameran Seni & Talkshow <span class="text-lime-500 dark:text-lime-400">Kampus</span>
-      </h1>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Konten Kiri -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-lime-400/15 text-lime-700 dark:text-lime-300 border border-lime-500/25">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-lime-500"></span>
+            </span>
+            Festival Mahasiswa 2026 • Tiket Tersedia
+          </div>
 
-      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed mb-7">
-        Informasi jadwal acara, daftar penampil, sampai pemesanan tiket untuk rangkaian kegiatan seni dan musik mahasiswa tahun ini.
-      </p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] uppercase tracking-tight leading-[1.08]">
+            Konser, Pameran Seni & Talkshow
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-500 via-lime-400 to-emerald-400">Kampus</span>
+          </h1>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="tiket.html" class="px-5 py-2.5 rounded-full text-sm font-bold bg-lime-400 text-zinc-950 hover:bg-lime-300 transition">
-          Pesan Tiket
-        </a>
-        <a href="event.html" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-zinc-300 dark:border-zinc-700 hover:border-lime-500 dark:hover:border-lime-400 transition">
-          Lihat Katalog Event
-        </a>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+            Satu panggung untuk musik, karya visual, dan ruang gagasan mahasiswa. Cek jadwal acara, intip daftar penampil, dan amankan tiketmu sebelum kuota habis.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="tiket.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-lime-400 text-zinc-950 hover:bg-lime-300 shadow-lg shadow-lime-400/20 transition hover:-translate-y-0.5 active:translate-y-0">
+              Pesan Tiket Sekarang
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="event.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border border-zinc-300 dark:border-zinc-700 bg-white/70 dark:bg-zinc-950/60 hover:border-lime-500 dark:hover:border-lime-400 transition">
+              Lihat Katalog Event
+            </a>
+          </div>
+        </div>
+
+        <!-- Highlight Card Kanan (Visual Anchor) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-950/80 backdrop-blur-md p-6 space-y-5 shadow-xl shadow-black/5 dark:shadow-black/30">
+            <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-zinc-500 font-semibold">Official Pass</p>
+                <p class="font-display font-bold text-lg mt-0.5">PENTASKAMPUS '26</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-zinc-900 text-lime-400 dark:bg-lime-400 dark:text-zinc-950">
+                3 HARI FULL
+              </span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-lime-400/15 text-lime-600 dark:text-lime-400 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold">Main Stage Concert</p>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Band kampus & musisi tamu pilihan</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-lime-400/15 text-lime-600 dark:text-lime-400 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold">Eksibisi Seni Visual</p>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Instalasi, fotografi & karya kuratorial</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-lime-400/15 text-lime-600 dark:text-lime-400 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                </span>
+                <div>
+                  <p class="font-semibold">Creative Talkshow</p>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400">Diskusi industri kreatif & pelaku seni</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-dashed border-zinc-300 dark:border-zinc-800 flex items-center justify-between text-xs">
+              <span class="text-zinc-500">10.00 – 22.00 WIB</span>
+              <a href="detail.html?id=1" class="font-semibold text-lime-600 dark:text-lime-400 hover:underline">
+                Intip Lineup →
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5">
-        <p class="text-xs font-semibold text-lime-600 dark:text-lime-400 mb-1">Jumlah Penampil</p>
-        <p id="stat-penampil" class="font-display font-bold text-xl sm:text-2xl">20+ Penampil</p>
-        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+    <!-- RUNNING MARQUEE STRIP -->
+    <div class="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-lime-400 text-zinc-950 py-3">
+      <div class="animate-marquee font-display font-extrabold text-xs sm:text-sm uppercase tracking-widest">
+        <span class="mx-6">✦ KONSER MUSIK KAMPUS</span>
+        <span class="mx-6">✦ PAMERAN SENI RUPA</span>
+        <span class="mx-6">✦ TALKSHOW KREATIF</span>
+        <span class="mx-6">✦ 3 AREA PANGGUNG & GALERI</span>
+        <span class="mx-6">✦ PRESALE TIKET DIBUKA</span>
+        <span class="mx-6">✦ KONSER MUSIK KAMPUS</span>
+        <span class="mx-6">✦ PAMERAN SENI RUPA</span>
+        <span class="mx-6">✦ TALKSHOW KREATIF</span>
+        <span class="mx-6">✦ 3 AREA PANGGUNG & GALERI</span>
+        <span class="mx-6">✦ PRESALE TIKET DIBUKA</span>
+      </div>
+    </div>
+
+    <!-- STATS SECTION -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 hover:border-lime-500/60 dark:hover:border-lime-400/50 hover:-translate-y-1 transition duration-300">
+        <div class="w-10 h-10 rounded-xl bg-lime-400/15 text-lime-600 dark:text-lime-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-lime-600 dark:text-lime-400 mb-1">Jumlah Penampil</p>
+        <p id="stat-penampil" class="font-display font-bold text-2xl sm:text-3xl">20+ Penampil</p>
+        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
           Band kampus, musisi tamu, seniman visual, dan pembicara talkshow.
         </p>
       </div>
 
-      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5">
-        <p class="text-xs font-semibold text-lime-600 dark:text-lime-400 mb-1">Lokasi Panggung & Galeri</p>
-        <p id="stat-lokasi" class="font-display font-bold text-xl sm:text-2xl">3 Area Kampus</p>
-        <p id="stat-lokasi-desc" class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+      <div class="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 hover:border-lime-500/60 dark:hover:border-lime-400/50 hover:-translate-y-1 transition duration-300">
+        <div class="w-10 h-10 rounded-xl bg-lime-400/15 text-lime-600 dark:text-lime-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-lime-600 dark:text-lime-400 mb-1">Lokasi Panggung & Galeri</p>
+        <p id="stat-lokasi" class="font-display font-bold text-2xl sm:text-3xl">3 Area Kampus</p>
+        <p id="stat-lokasi-desc" class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
           Lapangan Utama, Galeri Seni Rupa, dan Auditorium Gedung Pusat.
         </p>
       </div>
 
-      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5">
-        <p class="text-xs font-semibold text-lime-600 dark:text-lime-400 mb-1">Jadwal Festival</p>
-        <p class="font-display font-bold text-xl sm:text-2xl">3 Hari Acara</p>
-        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+      <div class="group rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 hover:border-lime-500/60 dark:hover:border-lime-400/50 hover:-translate-y-1 transition duration-300">
+        <div class="w-10 h-10 rounded-xl bg-lime-400/15 text-lime-600 dark:text-lime-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-lime-600 dark:text-lime-400 mb-1">Jadwal Festival</p>
+        <p class="font-display font-bold text-2xl sm:text-3xl">3 Hari Acara</p>
+        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
           Mulai pukul 10.00 sampai 22.00 WIB sesuai jadwal tiap kategori.
         </p>
       </div>
     </section>
 
+    <!-- FEATURED EVENTS -->
     <section class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
         <div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight">
+          <span class="text-xs font-bold uppercase tracking-widest text-lime-600 dark:text-lime-400">Sorotan Acara</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight mt-1">
             Featured Event
           </h2>
-          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5">
             Pilihan acara utama dari kategori Konser, Pameran Seni, dan Talkshow.
           </p>
         </div>
-        <a href="event.html" class="text-sm font-semibold text-lime-600 dark:text-lime-400 hover:underline">
-          Semua event →
+        <a href="event.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-lime-600 dark:text-lime-400 hover:gap-2.5 transition-all">
+          Lihat semua event
+          <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <div id="featured-events" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      <div id="featured-events" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
     </section>
 
-    <section class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-900 text-zinc-50 dark:bg-zinc-900 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
-      <div>
-        <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-tight">
-          Mau datang ke acaranya?
-        </h2>
-        <p class="text-sm text-zinc-400 mt-1">
-          Cek jadwal lengkap atau langsung pilih tiket sebelum kuota penuh.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="detail.html?id=1" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-zinc-700 hover:border-lime-400 transition">
-          Jadwal & Lineup
-        </a>
-        <a href="tiket.html" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-lime-400 text-zinc-950 hover:bg-lime-300 transition">
-          Beli Tiket
-        </a>
+    <!-- CTA BANNER -->
+    <section class="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 text-zinc-50 p-7 sm:p-10 md:p-12">
+      <div class="pointer-events-none absolute -top-20 right-10 w-64 h-64 rounded-full bg-lime-400/20 blur-3xl"></div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-lime-400 mb-2">Jangan Sampai Kehabisan</p>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight">
+            Siap meramaikan panggung tahun ini?
+          </h2>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+            Cek jadwal lengkap tiap panggung atau langsung amankan tiketmu sebelum kuota presale ditutup.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="detail.html?id=1" class="px-5 py-3 rounded-full text-xs sm:text-sm font-semibold border border-zinc-700 hover:border-lime-400 hover:text-lime-400 transition">
+            Jadwal & Lineup
+          </a>
+          <a href="tiket.html" class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-lime-400 text-zinc-950 hover:bg-lime-300 shadow-lg shadow-lime-400/20 transition hover:-translate-y-0.5">
+            Beli Tiket
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-zinc-200 dark:border-zinc-800 py-6 text-center text-xs text-zinc-500">
-    © 2026 PentasKampus — Portal Event, Konser & Pameran Seni Mahasiswa
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-950/60 mt-8">
+    <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-extrabold text-sm text-zinc-900 dark:text-zinc-100">
+          PENTAS<span class="text-lime-600 dark:text-lime-400">KAMPUS.</span>
+        </span>
+        <span>— Portal Event, Konser & Pameran Seni Mahasiswa</span>
+      </div>
+      <div class="flex items-center gap-5 font-medium">
+        <a href="event.html" class="hover:text-lime-500 transition">Event</a>
+        <a href="tiket.html" class="hover:text-lime-500 transition">Tiket</a>
+        <a href="tentang.html" class="hover:text-lime-500 transition">Tentang</a>
+        <span>© 2026</span>
+      </div>
+    </div>
   </footer>
+
   <script src="js/data.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/index.js"></script>
